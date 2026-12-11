@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Household Digital Protection Plan (UK)</title>
+<style>
+:root{
+  --bg:#f6f7fb; --panel:#ffffff; --panel-2:#f1f3f8; --text:#1b1f2a; --muted:#5d6577; --border:#e2e6ef;
+  --side:#121826; --side-text:#c9d1e3; --side-muted:#7f8aa3; --side-hover:#1d2638; --side-active:#26314a;
+  --accent:#4f6ef7; --shadow:0 1px 2px rgba(16,24,40,.05),0 4px 16px rgba(16,24,40,.06);
+  --p1:#e5484d; --p2:#f76b15; --p3:#d6a100; --p4:#12a594; --p5:#3e63dd; --p6:#8e4ec6; --p7:#5b6b8c; --p8:#0f8a5f;
+  --simple-bg:#e6f6ec; --simple-fg:#18794e; --moderate-bg:#fff4d5; --moderate-fg:#9a6700; --complex-bg:#ffe5e5; --complex-fg:#c62a2f;
+  --free-bg:#e1f5f7; --free-fg:#0b7285; --paid-bg:#f6e7fb; --paid-fg:#8e4ec6; --mixed-bg:#e9edfb; --mixed-fg:#3e55c4;
+  --tip-bg:#eef4ff; --tip-bd:#bcd0ff; --warn-bg:#fff6ea; --warn-bd:#ffd8a8;
+  --radius:14px;
+}
+[data-theme="dark"]{
+  --bg:#0d111a; --panel:#151b28; --panel-2:#1b2333; --text:#e6e9f2; --muted:#9aa4ba; --border:#283247;
+  --side:#0a0e16; --side-hover:#151c2b; --side-active:#1e2840;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.25);
+  --simple-bg:#12301f; --simple-fg:#5fd394; --moderate-bg:#33280a; --moderate-fg:#f5c84c; --complex-bg:#3a1517; --complex-fg:#ff8a8e;
+  --free-bg:#0f2c33; --free-fg:#5cc8db; --paid-bg:#2c1a38; --paid-fg:#cf9cf0; --mixed-bg:#1c2547; --mixed-fg:#9db0ff;
+  --tip-bg:#152039; --tip-bd:#2c4277; --warn-bg:#2e2213; --warn-bd:#6b4a1c;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+button{font:inherit;cursor:pointer}
+.app{display:grid;grid-template-columns:290px 1fr;min-height:100vh}
+
+/* Sidebar */
+.side{background:var(--side);color:var(--side-text);position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;padding:20px 14px}
+.brand{display:flex;gap:10px;align-items:center;padding:4px 8px 18px}
+.brand .logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#4f6ef7,#8e4ec6);display:grid;place-items:center;flex:none}
+.brand h1{font-size:15px;margin:0;color:#fff;line-height:1.25}
+.brand small{color:var(--side-muted);font-size:12px}
+.overall{margin:0 8px 16px;padding:12px;border-radius:12px;background:var(--side-hover)}
+.overall .row{display:flex;justify-content:space-between;font-size:12px;color:var(--side-muted);margin-bottom:6px}
+.overall .row b{color:#fff;font-size:13px}
+.bar{height:6px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#4f6ef7,#12a594);width:0;transition:width .4s}
+.navlabel{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--side-muted);padding:10px 10px 6px}
+.nav{list-style:none;margin:0;padding:0}
+.nav a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;color:var(--side-text);text-decoration:none;font-size:14px;margin-bottom:2px}
+.nav a:hover{background:var(--side-hover)}
+.nav a.active{background:var(--side-active);color:#fff}
+.nav .num{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;flex:none}
+.nav .lbl{flex:1;min-width:0}
+.nav .lbl span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav .lbl .mini{height:3px;border-radius:99px;background:rgba(255,255,255,.08);margin-top:5px;overflow:hidden}
+.nav .lbl .mini i{display:block;height:100%;width:0;transition:width .4s}
+.nav .cnt{font-size:11px;color:var(--side-muted)}
+.side-foot{margin-top:auto;padding:14px 8px 0;display:flex;flex-wrap:wrap;gap:6px}
+.side-foot button{background:var(--side-hover);border:1px solid #273148;color:var(--side-text);border-radius:8px;padding:6px 10px;font-size:12px}
+.side-foot button:hover{background:var(--side-active)}
+
+/* Main */
+.main{min-width:0}
+.topbar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:12px 28px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.menu-btn{display:none;background:var(--panel);border:1px solid var(--border);border-radius:9px;padding:7px 10px;color:var(--text)}
+.search{flex:1;min-width:200px;max-width:380px;position:relative}
+.search input{width:100%;padding:9px 12px 9px 34px;border-radius:10px;border:1px solid var(--border);background:var(--panel);color:var(--text);font:inherit}
+.search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);opacity:.5}
+.filters{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.fchip{border:1px solid var(--border);background:var(--panel);color:var(--muted);border-radius:99px;padding:5px 11px;font-size:12.5px;font-weight:600}
+.fchip.on{color:#fff;border-color:transparent}
+.fchip[data-f="simple"].on{background:var(--simple-fg)}
+.fchip[data-f="moderate"].on{background:var(--moderate-fg)}
+.fchip[data-f="complex"].on{background:var(--complex-fg)}
+.fchip[data-f="free"].on{background:var(--free-fg)}
+.fchip[data-f="paid"].on{background:var(--paid-fg)}
+.fchip[data-f="mixed"].on{background:var(--mixed-fg)}
+.fchip[data-f="hide"].on{background:var(--text);color:var(--bg)}
+.sep{width:1px;height:20px;background:var(--border);margin:0 4px}
+.content{padding:28px;max-width:1100px}
+
+.hero{border-radius:20px;padding:28px;color:#fff;position:relative;overflow:hidden;margin-bottom:22px;box-shadow:var(--shadow)}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.1)}
+.hero .eyebrow{font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.85;font-weight:700}
+.hero h2{margin:6px 0 8px;font-size:28px;line-height:1.2}
+.hero p{margin:0;max-width:720px;opacity:.95}
+.hero .meta{display:flex;gap:18px;margin-top:16px;flex-wrap:wrap;font-size:13px}
+.hero .meta b{font-size:20px;display:block}
+.hero .hbar{height:8px;background:rgba(255,255,255,.25);border-radius:99px;margin-top:16px;overflow:hidden;max-width:420px}
+.hero .hbar i{display:block;height:100%;background:#fff;border-radius:99px;transition:width .4s}
+
+.card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.pad{padding:18px 20px}
+h3.sec{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:28px 0 12px}
+
+/* Chips */
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap;letter-spacing:.01em}
+.chip .dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+.c-simple{background:var(--simple-bg);color:var(--simple-fg)}
+.c-moderate{background:var(--moderate-bg);color:var(--moderate-fg)}
+.c-complex{background:var(--complex-bg);color:var(--complex-fg)}
+.c-free{background:var(--free-bg);color:var(--free-fg)}
+.c-paid{background:var(--paid-bg);color:var(--paid-fg)}
+.c-mixed{background:var(--mixed-bg);color:var(--mixed-fg)}
+.c-plain{background:var(--panel-2);color:var(--muted)}
+.c-start{background:var(--text);color:var(--bg)}
+
+/* Tasks */
+.task{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:12px;box-shadow:var(--shadow);border-left:4px solid var(--sc,#888);transition:opacity .2s}
+.task.done{opacity:.62}
+.task.done .t-title{text-decoration:line-through;text-decoration-color:var(--muted)}
+.t-head{display:flex;gap:14px;padding:16px 18px;align-items:flex-start}
+.checks{display:flex;flex-direction:column;gap:6px;flex:none;padding-top:2px}
+.ck{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--muted);cursor:pointer;user-select:none}
+.ck input{appearance:none;width:22px;height:22px;border:2px solid var(--border);border-radius:7px;margin:0;display:grid;place-items:center;background:var(--panel);cursor:pointer;transition:.15s}
+.ck input:checked{background:var(--sc,#4f6ef7);border-color:var(--sc,#4f6ef7)}
+.ck input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.t-main{flex:1;min-width:0}
+.t-title{font-weight:700;font-size:16px;margin:0 0 4px}
+.t-why{color:var(--muted);margin:0 0 10px;font-size:14px}
+.t-toggle{background:none;border:none;color:var(--accent);font-weight:700;font-size:13px;padding:0;display:inline-flex;align-items:center;gap:4px;margin-top:10px}
+.t-toggle svg{transition:transform .2s}
+.task.open .t-toggle svg{transform:rotate(180deg)}
+.t-body{display:none;padding:0 18px 18px 18px;margin-left:50px}
+.task.open .t-body{display:block}
+.steps{counter-reset:s;list-style:none;padding:0;margin:4px 0 0}
+.steps li{counter-increment:s;position:relative;padding:8px 0 8px 38px;border-top:1px dashed var(--border)}
+.steps li:first-child{border-top:none}
+.steps li::before{content:counter(s);position:absolute;left:0;top:8px;width:26px;height:26px;border-radius:8px;background:var(--panel-2);color:var(--sc,#4f6ef7);font-weight:800;font-size:13px;display:grid;place-items:center}
+.box{border-radius:12px;padding:11px 14px;margin-top:12px;font-size:14px;border:1px solid}
+.box b.h{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:3px}
+.tip{background:var(--tip-bg);border-color:var(--tip-bd)}
+.warn{background:var(--warn-bg);border-color:var(--warn-bd)}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.links a{font-size:12.5px;font-weight:600;text-decoration:none;border:1px solid var(--border);padding:4px 10px;border-radius:8px;background:var(--panel-2)}
+.links a:hover{border-color:var(--accent)}
+.tpl{position:relative;margin-top:12px}
+.tpl pre{white-space:pre-wrap;background:var(--panel-2);border:1px solid var(--border);border-radius:12px;padding:14px;font-size:13px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:0}
+.tpl button{position:absolute;top:8px;right:8px;background:var(--accent);color:#fff;border:none;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700}
+.group-h{display:flex;align-items:center;gap:10px;margin:26px 0 12px}
+.group-h h4{margin:0;font-size:15px}
+.group-h .line{flex:1;height:1px;background:var(--border)}
+.empty{padding:30px;text-align:center;color:var(--muted)}
+
+/* Playbook */
+.play{margin-bottom:12px;border-left:4px solid var(--sc)}
+.play summary{list-style:none;padding:16px 18px;cursor:pointer;display:flex;gap:12px;align-items:center}
+.play summary::-webkit-details-marker{display:none}
+.play summary .ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--panel-2);font-size:17px;flex:none}
+.play summary h4{margin:0;font-size:16px}
+.play summary p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+.play summary .chev{margin-left:auto;transition:transform .2s;flex:none}
+.play[open] summary .chev{transform:rotate(180deg)}
+.play .pb{padding:0 18px 18px 64px}
+.phase{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin:14px 0 2px}
+.phase.now{color:var(--p1)} .phase.day{color:var(--p2)} .phase.week{color:var(--p5)}
+
+/* Tables */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--border);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--panel-2)}
+tr:last-child td{border-bottom:none}
+.tbl{overflow:hidden}
+.num-big{font-size:15px;font-weight:800;white-space:nowrap}
+
+.sec-card{display:flex;gap:14px;align-items:flex-start;text-decoration:none;color:inherit;padding:16px;transition:transform .15s,border-color .15s}
+.sec-card:hover{transform:translateY(-2px);border-color:var(--sc)}
+.sec-card .num{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:800;flex:none}
+.sec-card h4{margin:0 0 3px;font-size:15px}
+.sec-card p{margin:0;font-size:13px;color:var(--muted)}
+.sec-card .bar{background:var(--panel-2);margin-top:10px}
+.sec-card .bar i{background:var(--sc)}
+.legend-row{display:flex;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.legend-row .chip{min-width:88px;justify-content:center}
+.road{position:relative;padding-left:26px}
+.road::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--border)}
+.road .step{position:relative;margin-bottom:16px}
+.road .step::before{content:"";position:absolute;left:-23px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--sc);box-shadow:0 0 0 3px var(--panel)}
+.road .step b{display:block}
+.road .step span{color:var(--muted);font-size:14px}
+.quick{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px dashed var(--border);text-decoration:none;color:inherit}
+.quick:first-of-type{border-top:none}
+.quick .n{width:22px;height:22px;border-radius:7px;color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;flex:none}
+.quick .t{flex:1;font-weight:600;font-size:14px}
+.rules{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:12px}
+.rule{padding:14px 16px;border-radius:12px;background:var(--panel-2);border:1px solid var(--border)}
+.rule b{display:block;margin-bottom:2px}
+.rule span{font-size:13.5px;color:var(--muted)}
+.note{font-size:13px;color:var(--muted);margin-top:24px;padding:14px 16px;border:1px dashed var(--border);border-radius:12px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--text);color:var(--bg);padding:9px 16px;border-radius:10px;font-size:13px;font-weight:600;transition:transform .25s;z-index:50}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.scrim{display:none}
+
+@media (max-width:900px){
+  .app{grid-template-columns:1fr}
+  .side{position:fixed;left:0;top:0;bottom:0;width:290px;z-index:40;transform:translateX(-100%);transition:transform .25s}
+  .side.open{transform:none}
+  .scrim.open{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:30}
+  .menu-btn{display:inline-block}
+  .content{padding:18px}
+  .topbar{padding:10px 16px}
+  .t-body{margin-left:0}
+  .play .pb{padding-left:18px}
+}
+@media print{
+  .side,.topbar,.t-toggle,.tpl button,.side-foot{display:none!important}
+  .app{display:block}
+  .t-body{display:block!important;margin-left:0}
+  .task,.card{box-shadow:none;break-inside:avoid}
+  .hero{color:#000;background:none!important;border:1px solid #ccc}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side">
+    <div class="brand">
+      <div class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+      <div><h1>Digital Protection Plan</h1><small>Household · United Kingdom</small></div>
+    </div>
+    <div class="overall">
+      <div class="row"><span>Overall progress</span><b id="ovPct">0%</b></div>
+      <div class="bar"><i id="ovBar"></i></div>
+    </div>
+    <div class="navlabel">Plan</div>
+    <ul class="nav" id="nav"></ul>
+    <div class="side-foot">
+      <button id="themeBtn" title="Toggle light/dark">Light / dark</button>
+      <button id="expandBtn">Expand all</button>
+      <button onclick="window.print()">Print</button>
+      <button id="exportBtn" title="Download your progress as a file">Export</button>
+      <button id="importBtn" title="Load a progress file">Import</button>
+      <button id="resetBtn">Reset</button>
+      <input type="file" id="importFile" accept="application/json" hidden>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <main class="main">
+    <div class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+      <div class="search">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Search all tasks… (e.g. SIM, Cifas, alias)">
+      </div>
+      <div class="filters" id="filters">
+        <button class="fchip" data-f="simple">Simple</button>
+        <button class="fchip" data-f="moderate">Moderate</button>
+        <button class="fchip" data-f="complex">Complex</button>
+        <span class="sep"></span>
+        <button class="fchip" data-f="free">Free</button>
+        <button class="fchip" data-f="mixed">Free / Paid</button>
+        <button class="fchip" data-f="paid">Paid</button>
+        <span class="sep"></span>
+        <button class="fchip" data-f="hide">Hide done</button>
+      </div>
+    </div>
+    <div class="content" id="content"></div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   CONTENT
+   diff: simple | moderate | complex
+   cost: free | paid | mixed (free with optional paid upgrade)
+   who:  each (do for you AND partner) | home (once for the household)
+   ========================================================= */
+const SECTIONS = [
+{
+  id:"overview", num:"★", title:"Overview", short:"Start here", color:"#4f6ef7", type:"overview"
+},
+{
+  id:"keys", num:"1", title:"Lock down master keys", short:"Email, phone, password manager", color:"var(--p1)", type:"tasks",
+  intro:"Your primary email, mobile number and password manager can reset almost every other account. If an attacker controls one of them, they control everything downstream. Make these three very hard to take over before anything else.",
+  tasks:[
+  {id:"k1", title:"Buy and register hardware security keys", start:true,
+   why:"Phishing-proof sign-in for your most valuable accounts. A stolen password is useless without the physical key.",
+   diff:"moderate", cost:"paid", costNote:"≈ £25–£60 per key", time:"1–2 hrs", who:"each",
+   steps:[
+    "Buy <strong>3 FIDO2 keys per person</strong> (e.g. YubiKey 5 series, Google Titan, or another FIDO2-certified key). Choose <strong>USB-C + NFC</strong> so they work with laptops and phones.",
+    "Label them clearly: <em>Daily</em>, <em>Backup</em>, <em>Offsite</em>.",
+    "Register <strong>all three</strong> keys on, in this order: primary email → password manager → Apple Account / Google / Microsoft account → any bank or service that supports them.",
+    "Sign out and sign back in with each key to prove it works before you rely on it.",
+    "Keep the Daily key on your keyring, the Backup key at home in a drawer/safe, and the Offsite key with a trusted relative or in a safe deposit box.",
+    "In your password manager, add a secure note listing which accounts each key is registered on."
+   ],
+   tip:"Apple requires at least two keys before it will turn on security-key sign-in for an Apple Account (Settings → [your name] → Sign-In & Security → Security Keys).",
+   warn:"Buy direct from the manufacturer or an authorised retailer, not marketplace sellers. Tampered keys exist."},
+  {id:"k2", title:"Move to passkeys and remove SMS as a backup", start:true,
+   why:"SMS codes can be stolen through SIM-swap and phishing. Passkeys can't be phished and are faster to use.",
+   diff:"simple", cost:"free", time:"1–2 hrs", who:"each",
+   steps:[
+    "Open your password manager's security report (e.g. 1Password Watchtower, Bitwarden Reports, Proton Pass Monitor). Filter for <strong>“Passkey available”</strong> and <strong>“2FA available”</strong>.",
+    "Work through accounts in priority order: email → Apple/Google/Microsoft → banks and card providers → PayPal → Amazon and big retailers → mobile network account → HMRC / GOV.UK One Login.",
+    "For each: Security settings → <strong>Add passkey</strong> (save it to your password manager or device). If no passkey, add an <strong>authenticator app</strong> code instead (store it in your manager or a separate app such as Ente Auth or Google Authenticator).",
+    "Once a stronger method works, <strong>remove the phone number as a 2FA/recovery method</strong> where the service lets you.",
+    "Download fresh <strong>recovery codes</strong> for each account and save them in your password manager. Print the ones for email and password manager."
+   ],
+   tip:"Banks often keep SMS as a fallback you can't remove. That's fine: your SIM-swap protection (task 1.4) covers that gap."},
+  {id:"k3", title:"Turn on the strongest protection mode for your main accounts",
+   why:"Google, Apple and Microsoft all offer extra-hardened modes that block common takeover routes.",
+   diff:"moderate", cost:"free", time:"45 min", who:"each",
+   steps:[
+    "<strong>Google:</strong> enrol in the Advanced Protection Program (search “Google Advanced Protection”). It needs a passkey or security key, and it blocks risky third-party app access and adds extra checks to account recovery.",
+    "<strong>Apple – iPhone:</strong> Settings → Face ID &amp; Passcode → turn on <strong>Stolen Device Protection</strong>. This stops a thief who has seen your passcode from changing your Apple Account password.",
+    "<strong>Apple Account:</strong> add your security keys (see 1.1), and review trusted phone numbers and devices under Sign-In &amp; Security.",
+    "<strong>Apple Advanced Data Protection (ADP):</strong> check Settings → [name] → iCloud. Apple withdrew ADP for UK users in 2025. If it's available to you again, turn it on. If not, keep highly sensitive files in your own encrypted vault (task 4.2) rather than plain iCloud.",
+    "<strong>Microsoft:</strong> account.microsoft.com → Security → Advanced security options → turn on passwordless sign-in and remove the password.",
+    "If either of you is a higher-risk person (journalist, public role, high net worth), consider Apple <strong>Lockdown Mode</strong> on phones."
+   ]},
+  {id:"k4", title:"Protect your mobile number from SIM-swap and port-out fraud", start:true,
+   why:"With your number, a fraudster receives your bank codes and password resets. This is one of the most damaging UK fraud routes.",
+   diff:"simple", cost:"free", time:"30 min", who:"each",
+   steps:[
+    "Log in to your mobile network's account (app or website). Give it a <strong>unique, strong password</strong> and turn on its 2FA.",
+    "Phone or chat with the network and ask them to add a <strong>security PIN/password</strong> and any available <strong>extra checks for SIM swaps, eSIM transfers and PAC/port-out requests</strong>. Ask them to note on your account that changes must only be made in person or with that PIN.",
+    "On the phone itself, set a <strong>SIM PIN</strong> (iPhone: Settings → Mobile Data → SIM PIN; Android: Settings → Security → SIM card lock). This stops a stolen SIM being used in another handset.",
+    "Learn the warning sign: <strong>your phone suddenly shows “No service” / “SOS only”</strong> while others nearby have signal. Contact your network immediately from another phone, then your bank (see Breach Playbook)."
+   ],
+   warn:"Your network will never text or call asking you to read back a code. Anyone who asks for one is attempting a SIM swap."},
+  {id:"k5", title:"Harden your password manager",
+   why:"It holds the keys to everything, so it needs the strongest protection you have.",
+   diff:"simple", cost:"free", time:"45 min", who:"each",
+   steps:[
+    "Make your master password a <strong>passphrase of 5–6 random words</strong> (e.g. generated by the manager itself). It must be used nowhere else.",
+    "Protect the vault with your <strong>hardware keys</strong> (or a passkey) as its second factor.",
+    "Print the <strong>Emergency Kit / recovery code</strong>, seal it in an envelope and store it with important papers (home safe or with your will).",
+    "Run the security audit and fix, in order: <strong>compromised</strong> → <strong>reused</strong> → <strong>weak</strong> passwords. Start with financial and email accounts.",
+    "Turn on the manager's <strong>breach monitoring / watchtower</strong> alerts.",
+    "Disable password and card saving in your browser (Chrome/Safari/Edge) so everything lives in one well-protected place."
+   ]},
+  {id:"k6", title:"Audit your primary email for hidden access",
+   why:"Attackers who briefly get in often leave a silent forwarding rule or connected app so they keep reading your mail.",
+   diff:"simple", cost:"free", time:"45 min", who:"each",
+   steps:[
+    "<strong>Gmail:</strong> Settings → See all settings → <em>Forwarding and POP/IMAP</em> and <em>Filters and blocked addresses</em>. Delete anything you didn't create, especially rules that forward, archive or delete.",
+    "<strong>Google account:</strong> myaccount.google.com → Security → review <em>Your devices</em> and <em>Third-party apps &amp; services</em>. Remove anything unfamiliar or unused, then run <strong>Security Checkup</strong>.",
+    "<strong>Outlook / Microsoft:</strong> Settings → Mail → Rules and Forwarding; account.microsoft.com → Devices and Privacy → Apps.",
+    "<strong>Proton / Fastmail / iCloud:</strong> check filters, forwarding, app passwords and active sessions.",
+    "Check the <strong>recovery email and phone</strong> are current and yours. Remove old numbers and addresses.",
+    "Sign out of all other sessions, then sign back in on your own devices."
+   ]},
+  {id:"k7", title:"Set up emergency and legacy access with your partner",
+   why:"If one of you is ill, travelling or dies, the other needs a safe way in, without sharing passwords insecurely.",
+   diff:"simple", cost:"free", time:"30 min", who:"home",
+   steps:[
+    "In your password manager, set up a <strong>shared vault</strong> for joint items (utilities, insurance, joint bank logins, Wi-Fi, router).",
+    "Turn on the manager's <strong>emergency access</strong> feature (where offered) naming each other.",
+    "<strong>Apple:</strong> Settings → [name] → Sign-In &amp; Security → <strong>Legacy Contact</strong>. <strong>Google:</strong> Inactive Account Manager. <strong>Facebook:</strong> Memorialisation settings.",
+    "Write a short “if something happens” note listing which accounts exist and where the recovery kit lives. Store it with your will. <strong>Do not</strong> write passwords in it."
+   ]}
+  ]
+},
+{
+  id:"fin", num:"2", title:"Financial & identity shields", short:"Credit, banks, cards, ID", color:"var(--p2)", type:"tasks",
+  intro:"Assume your name, address, date of birth and some card numbers will leak somewhere. These steps make leaked data much harder to turn into loans, account takeovers or stolen money.",
+  tasks:[
+  {id:"f1", title:"Register with Cifas Protective Registration", start:true,
+   why:"The UK has no US-style “credit freeze”. Cifas is the closest equivalent: lenders who see the flag must carry out extra identity checks before opening anything in your name.",
+   diff:"simple", cost:"paid", costNote:"≈ £25 per person for 2 years", time:"15 min", who:"each",
+   steps:[
+    "Go to <strong>cifas.org.uk</strong> → Protective Registration and apply. Each adult registers separately.",
+    "Expect that when <em>you</em> apply for credit, a mobile contract or insurance, the provider may call you or ask for extra ID. Allow extra time for mortgages and car finance.",
+    "Add a <strong>calendar reminder</strong> one month before the two-year renewal date.",
+    "It's most valuable straight after a leak that included your <strong>date of birth, NI number, passport or driving licence</strong>."
+   ],
+   tip:"Check the current price on the Cifas site before paying. Don't use third-party sites offering to “register you”.",
+   links:[["Cifas Protective Registration","https://www.cifas.org.uk/pr"]]},
+  {id:"f2", title:"Check your credit reports at all three agencies and turn on alerts", start:true,
+   why:"A credit report is where fraud in your name usually shows up first. Each agency holds slightly different data.",
+   diff:"simple", cost:"free", time:"1 hr", who:"each",
+   steps:[
+    "Get free access to each agency. <strong>Experian:</strong> free Experian account or MoneySavingExpert Credit Club. <strong>Equifax:</strong> via ClearScore (free). <strong>TransUnion:</strong> via Credit Karma (free). You also have a legal right to a free statutory report from each agency.",
+    "Look for: <strong>accounts you don't recognise</strong>, <strong>hard searches you didn't make</strong>, unfamiliar <strong>addresses</strong> and unexpected <strong>financial associations</strong>.",
+    "Dispute anything wrong directly with the agency through its dispute form, and keep screenshots.",
+    "Switch on <strong>email/app alerts</strong> for new searches, new accounts and address changes.",
+    "Joint accounts or bills link you and your partner as a “financial association”. That's expected, but make sure no one else is linked."
+   ],
+   warn:"Ignore paid “identity protection” upsells. The free tiers plus Cifas cover what matters."},
+  {id:"f3", title:"Harden every bank account",
+   why:"Most UK fraud losses come from authorised payment scams and account takeover. Limits and alerts cap the damage.",
+   diff:"simple", cost:"free", time:"1 hr", who:"each",
+   steps:[
+    "In each banking app, enable <strong>biometric login</strong> and <strong>in-app approval</strong> for new payees and logins.",
+    "<strong>Lower daily transfer and new-payee limits</strong> to what you actually use. You can raise them temporarily when needed.",
+    "Turn on <strong>card controls</strong>: block gambling, disable overseas/online use if not needed, freeze cards you rarely use.",
+    "Enable <strong>instant notifications for every transaction</strong>.",
+    "Review <strong>registered devices</strong>, <strong>standing orders</strong> and <strong>direct debits</strong>. Remove anything stale.",
+    "Create a <strong>separate spending account</strong> (ideally at a different bank) for day-to-day cards and online shopping. Move a weekly budget into it, and keep savings in accounts with no card attached.",
+    "Set up <strong>Confirmation of Payee</strong> awareness: if your app warns that a name doesn't match, stop."
+   ]},
+  {id:"f4", title:"Use credit cards and virtual cards online, never your main debit card",
+   why:"If a retailer is breached, a virtual or credit card is easy to cancel and the money at risk isn't yours.",
+   diff:"moderate", cost:"mixed", costNote:"Free options; some virtual card features need a paid plan", time:"1–2 hrs", who:"each",
+   steps:[
+    "Pay online with a <strong>credit card</strong>. <strong>Section 75</strong> makes the card provider jointly liable for purchases between £100 and £30,000, and chargeback covers smaller amounts.",
+    "Get a provider that offers <strong>virtual card numbers</strong> (e.g. Revolut, and several credit card apps). Check your existing cards' apps first.",
+    "Create <strong>one virtual card per subscription</strong> (streaming, utilities, apps). If one merchant leaks, you replace one card, not all of them.",
+    "Use <strong>single-use / disposable</strong> virtual cards for unfamiliar or one-off retailers.",
+    "Use <strong>Apple Pay / Google Pay</strong> wherever possible. The merchant receives a token, not your real card number.",
+    "Remove <strong>saved card details</strong> from retailer accounts (Amazon, eBay, supermarkets, airlines…)."
+   ]},
+  {id:"f5", title:"Claim your government accounts before a fraudster does",
+   why:"Criminals use leaked data to register HMRC or benefits accounts in victims' names and redirect refunds.",
+   diff:"moderate", cost:"free", time:"1 hr", who:"each",
+   steps:[
+    "Set up or sign in to your <strong>HMRC personal tax account</strong> (GOV.UK One Login / Government Gateway). Use an authenticator app, not SMS, where offered.",
+    "Check your <strong>contact details, National Insurance record and tax codes</strong> look right.",
+    "Install the <strong>HMRC app</strong> and turn on its biometric sign-in.",
+    "Check your <strong>State Pension forecast</strong> and that the bank details on any DWP or child benefit claim are correct.",
+    "<strong>View your driving licence</strong> on GOV.UK to confirm details and endorsements.",
+    "Treat your <strong>NI number</strong> like a password: give it only to employers, HMRC, DWP and pension/ISA providers."
+   ]},
+  {id:"f6", title:"Protect your home from property fraud",
+   why:"Fraudsters impersonate owners to sell or mortgage property. Mortgage-free, rented and empty homes are targeted most.",
+   diff:"simple", cost:"free", time:"20 min", who:"home",
+   steps:[
+    "Sign up to <strong>HM Land Registry Property Alert</strong> (free). Add your home and up to 9 other properties, e.g. elderly parents' homes.",
+    "Check the <strong>title register</strong> holds a correct contact address for you. You can add up to three, including an email address, free.",
+    "If the property is <strong>mortgage-free, rented out or empty</strong>, apply for a free <strong>anti-fraud restriction</strong> (search GOV.UK: “protect your land or property from fraud”). A solicitor or conveyancer then has to certify your identity before any sale or mortgage."
+   ],
+   links:[["Property Alert","https://propertyalert.landregistry.gov.uk"],["GOV.UK guidance","https://www.gov.uk/protect-land-property-from-fraud"]]},
+  {id:"f7", title:"Secure your post",
+   why:"Stolen post (statements, new cards, letters) still drives a lot of UK identity fraud.",
+   diff:"simple", cost:"mixed", costNote:"Free; a shredder or lockable box is optional", time:"30 min", who:"home",
+   steps:[
+    "Switch bank, card, utility and pension statements to <strong>paperless</strong>.",
+    "<strong>Shred</strong> (cross-cut) anything with your name plus account numbers, date of birth or signature.",
+    "In a shared building, use a <strong>lockable letterbox</strong>.",
+    "If you get a Royal Mail <strong>redirection confirmation you didn't request</strong>, call Royal Mail immediately. Mail redirection is a classic identity-takeover move.",
+    "Watch for <strong>missing statements</strong> or <strong>unexpected cards or PINs</strong>, and call the provider at once."
+   ]},
+  {id:"f8", title:"Control your identity documents",
+   why:"Passport and driving licence scans are gold for fraudsters, and they leak in data breaches more often than people realise.",
+   diff:"simple", cost:"free", time:"20 min", who:"each",
+   steps:[
+    "Store passport and licence <strong>numbers and expiry dates</strong> in your password manager.",
+    "When you must send a copy, add a <strong>watermark</strong> across it, e.g. “For [company] identity check only – [date]”. Most phone markup tools can do this.",
+    "Prefer <strong>in-app identity verification</strong> (where you scan the document live) over emailing photos.",
+    "If a passport is lost or stolen, <strong>report it on GOV.UK immediately</strong> so it's cancelled, then consider Cifas (2.1) if you haven't already registered."
+   ]}
+  ]
+},
+{
+  id:"footprint", num:"3", title:"Shrink your digital footprint", short:"Delete, opt out, alias", color:"var(--p3)", type:"tasks",
+  intro:"Every account and every copy of your data is another place it can leak from. Delete what you don't need, stop data being collected or sold, and give each service a different email address so a leak can't be linked back to everything else.",
+  tasks:[
+  {id:"s1", title:"Build an account inventory",
+   why:"You can't protect, or delete, accounts you've forgotten about.",
+   diff:"moderate", cost:"free", time:"2 hrs", who:"each",
+   steps:[
+    "Use your password manager's tags or folders to sort every login into <strong>Keep</strong>, <strong>Dormant</strong> and <strong>Delete</strong>.",
+    "Find forgotten accounts: search your email for <em>“welcome”</em>, <em>“verify your email”</em>, <em>“confirm your account”</em>, <em>“order confirmation”</em> and <em>“your receipt”</em>. Add any missing accounts to the manager.",
+    "Check <strong>“Sign in with Google/Apple/Facebook”</strong> lists: Google Security → Third-party connections; Apple → Sign in with Apple; Facebook → Apps and websites.",
+    "For each Keep account, note what sensitive data it holds: <strong>card, ID document, address, date of birth</strong>. Reduce that data where you can."
+   ],
+   warn:"If you export your vault to a CSV file to do this, delete the file securely afterwards (including from Downloads and the bin)."},
+  {id:"s2", title:"Delete unused accounts in batches",
+   why:"A deleted account can't be breached. Aim to remove at least half of the accounts you find.",
+   diff:"moderate", cost:"free", time:"15 min per batch of 5", who:"each",
+   steps:[
+    "Log in, <strong>remove saved cards and addresses first</strong>, and change the name and phone details to blanks where allowed.",
+    "Use the account's <strong>delete</strong> option, not “deactivate”. Find the hidden ones with <strong>JustDeleteMe</strong> (justdeleteme.xyz).",
+    "If there's no delete option, send the erasure request in task 3.3.",
+    "Record the deletion date in your password manager entry, then archive the entry after 30 days.",
+    "Do <strong>10 accounts a session</strong>, start with old retailers, forums, travel sites and apps you no longer use."
+   ],
+   links:[["JustDeleteMe","https://justdeleteme.xyz"]]},
+  {id:"s3", title:"Use your UK GDPR rights: erasure and access requests",
+   why:"UK law gives you the right to make organisations delete your data, usually within one month.",
+   diff:"moderate", cost:"free", time:"10 min per request", who:"each",
+   steps:[
+    "Find the organisation's privacy contact (usually in its Privacy Policy: “Data Protection Officer” or privacy@ address).",
+    "Send the template below from the email linked to the account. Keep a copy.",
+    "Organisations normally have <strong>one calendar month</strong> to respond.",
+    "No reply or an unfair refusal? Complain to the <strong>Information Commissioner's Office (ICO)</strong>, free, at ico.org.uk."
+   ],
+   template:`Subject: Request for erasure of personal data (UK GDPR Article 17)
+
+Dear Data Protection Officer,
+
+I am writing to request the erasure of all personal data you hold about me under Article 17 of the UK General Data Protection Regulation.
+
+Name: [Your full name]
+Email address(es) used: [email / alias]
+Account or customer number (if known): [number]
+
+I no longer use your services and withdraw any consent previously given. Please also confirm that my data has been removed from any third parties you have shared it with, as required by Article 19.
+
+Please confirm in writing once erasure is complete. I understand you are required to respond within one calendar month.
+
+Yours faithfully,
+[Your name]`,
+   links:[["ICO – your right to erasure","https://ico.org.uk/for-the-public/your-right-to-get-your-data-deleted/"]]},
+  {id:"s4", title:"Switch to email aliases for every service",
+   why:"With a unique address per service, you can see who leaked your data, switch that address off, and the leak can't be matched against other breaches.",
+   diff:"moderate", cost:"mixed", costNote:"Free tiers exist; unlimited aliases usually paid", time:"1 hr setup, then ongoing", who:"each",
+   steps:[
+    "Pick an alias service, ideally one built into your password manager: <strong>Proton Pass / SimpleLogin</strong>, <strong>Apple Hide My Email</strong> (iCloud+), <strong>Fastmail Masked Email</strong>, <strong>Firefox Relay</strong> or <strong>DuckDuckGo Email Protection</strong>.",
+    "Create one <strong>private address used only for banks, government and family</strong>, and never publish it.",
+    "From now on, <strong>every new sign-up gets a fresh alias</strong>, generated by the password manager.",
+    "Migrate existing accounts gradually: whenever you log in to one, change its email to a new alias. Prioritise retailers, newsletters and travel sites.",
+    "If spam arrives on an alias, check which company it belonged to, <strong>disable the alias</strong>, and consider a GDPR access request to ask what happened."
+   ],
+   tip:"Use a provider you trust to be around in 10 years. Losing the alias service means losing password-reset emails. A custom domain lets you switch providers later."},
+  {id:"s5", title:"Opt out of the open electoral register",
+   why:"The “open” version of the register can be bought by anyone, including marketers and people-search sites.",
+   diff:"simple", cost:"free", time:"10 min", who:"each",
+   steps:[
+    "Find your council's electoral registration office (GOV.UK: “Contact your electoral registration office”).",
+    "Ask to be <strong>removed from the open register</strong>. You stay on the <strong>full register</strong>, which you need for voting and credit checks.",
+    "Check the opt-out box again when you get the <strong>annual canvass</strong> or move home."
+   ],
+   links:[["GOV.UK – opt out of the open register","https://www.gov.uk/electoral-register/opt-out-of-the-open-register"]]},
+  {id:"s6", title:"Stop marketing calls, post and data sharing",
+   why:"Less marketing data in circulation means fewer lists of your details for sale.",
+   diff:"simple", cost:"free", time:"20 min", who:"each",
+   steps:[
+    "Register landline and mobile numbers with the <strong>Telephone Preference Service</strong> (tpsonline.org.uk).",
+    "Register with the <strong>Mail Preference Service</strong> (mpsonline.org.uk) to cut addressed junk mail.",
+    "Opt out of <strong>marketing uses of your data</strong> at the credit reference agencies. Each has a consumer marketing opt-out in its privacy pages, separate from your credit file.",
+    "In the apps you keep, turn off <strong>“share with partners”</strong> and personalised advertising. On phones: iPhone → Privacy &amp; Security → Tracking → off; Android → Settings → Privacy → Ads → delete advertising ID."
+   ],
+   links:[["TPS","https://www.tpsonline.org.uk"],["MPS","https://www.mpsonline.org.uk"]]},
+  {id:"s7", title:"Remove yourself from people-search sites and data brokers",
+   why:"These sites publish your address, age and relatives, which is exactly what scammers use to sound convincing.",
+   diff:"complex", cost:"mixed", costNote:"Free manually; removal services ≈ £60–£150/yr", time:"2–3 hrs, then quarterly", who:"each",
+   steps:[
+    "Search your full name with your town on Google, and on sites such as <strong>192.com</strong> and <strong>ukphonebook</strong>. Note every listing.",
+    "Use each site's removal or opt-out page. Opting out of the open register (3.5) stops many listings being refreshed.",
+    "Use Google's <strong>“Results about you”</strong> tool (where available) to request removal of search results showing your contact details.",
+    "Optionally pay for a removal service (e.g. Incogni, DeleteMe, Optery). <strong>Check its list of UK brokers first</strong>, because coverage is often US-heavy.",
+    "Repeat the search every quarter. Listings tend to reappear."
+   ]},
+  {id:"s8", title:"Lock down social media",
+   why:"Birthdays, schools, pets, holidays and family names feed both password-reset answers and scam scripts.",
+   diff:"moderate", cost:"free", time:"1–2 hrs", who:"each",
+   steps:[
+    "Set profiles to <strong>private / friends only</strong>. On Facebook use <strong>Settings → Privacy → Limit past posts</strong>.",
+    "Remove or hide <strong>date of birth, phone, email, school, employer, hometown and relationship links</strong>.",
+    "Turn off <strong>“find me by phone number/email”</strong> on every platform.",
+    "Review <strong>tagged photos</strong> and require approval for tags.",
+    "Check what a stranger sees: open your profile in a <strong>private browser window while logged out</strong>.",
+    "Post holidays <strong>after</strong> you return, not during.",
+    "Strip location from photos: iPhone share sheet → Options → Location off; Android camera → settings → location tags off."
+   ]},
+  {id:"s9", title:"Tidy public records (Companies House and others)",
+   why:"Directors' home addresses and dates of birth on public registers are widely scraped.",
+   diff:"complex", cost:"mixed", costNote:"Some suppression applications have a fee", time:"1–2 hrs", who:"each",
+   steps:[
+    "If either of you is a company director or PSC, use a <strong>service address</strong> (e.g. an accountant's or registered office) rather than your home address.",
+    "Check Companies House for <strong>historic filings showing your home address</strong> and apply to have it removed or suppressed. Check current fees and eligibility on GOV.UK.",
+    "Complete Companies House <strong>identity verification</strong> when required, as it also makes it harder for others to file in your name.",
+    "Check charity, club, professional-body and planning-application listings for your home address and ask for redaction."
+   ]},
+  {id:"s10", title:"Adopt minimal-data habits for every new sign-up",
+   why:"The cheapest data to protect is data you never handed over.",
+   diff:"simple", cost:"free", time:"Habit", who:"each",
+   steps:[
+    "Use <strong>guest checkout</strong>, and don't tick “save card”.",
+    "Skip <strong>optional fields</strong> (DOB, phone, gender) unless the service genuinely needs them.",
+    "Every sign-up gets: <strong>new alias + generated password + virtual card</strong>.",
+    "Prefer <strong>Sign in with Apple (Hide My Email)</strong> or your password manager over “Sign in with Facebook/Google”.",
+    "Review phone <strong>app permissions</strong> quarterly: location, contacts, photos, microphone."
+   ]}
+  ]
+},
+{
+  id:"data", num:"4", title:"Protect your data & devices", short:"Backups, encryption, network", color:"var(--p4)", type:"tasks",
+  intro:"Keep what matters recoverable, encrypted and patched. This protects you against ransomware, lost or stolen devices, and cloud breaches.",
+  tasks:[
+  {id:"d1", title:"Set up 3-2-1 encrypted backups",
+   why:"3 copies, on 2 types of storage, with 1 kept offline or offsite. Ransomware or a cloud lockout then can't take everything.",
+   diff:"moderate", cost:"paid", costNote:"≈ £60–£150 for two external drives", time:"2–3 hrs", who:"home",
+   steps:[
+    "List what matters: <strong>photos, documents, password vault backup, scanned IDs, tax records</strong>.",
+    "<strong>Copy 1</strong>: the live data on your devices, synced to your cloud (iCloud / Google Drive / OneDrive).",
+    "<strong>Copy 2</strong>: an <strong>encrypted external SSD</strong> at home. Mac: Disk Utility → APFS (Encrypted), then Time Machine. Windows: BitLocker To Go plus File History.",
+    "<strong>Copy 3</strong>: a second encrypted drive kept <strong>offsite</strong> (trusted relative or office). Swap it with Copy 2 every quarter.",
+    "Include an <strong>encrypted export of your password vault</strong> (most managers offer an encrypted export format).",
+    "<strong>Test a restore</strong> of a few random files every six months."
+   ]},
+  {id:"d2", title:"Move ID documents into an encrypted vault and purge stray copies",
+   why:"Scans of passports, payslips and bank statements often sit in email, WhatsApp and camera rolls, where a single account breach exposes them.",
+   diff:"simple", cost:"mixed", costNote:"Free (Cryptomator desktop) or included with your password manager", time:"1 hr", who:"each",
+   steps:[
+    "Choose a vault: your <strong>password manager's secure documents</strong> feature, or a <strong>Cryptomator</strong> vault inside your cloud drive.",
+    "Move in: passport, driving licence, birth/marriage certificates, P60s, tax returns, mortgage and insurance documents.",
+    "Search your <strong>email</strong> for attachments: <em>passport</em>, <em>driving licence</em>, <em>payslip</em>, <em>P60</em>, <em>bank statement</em>, <em>utility bill</em>. Save to the vault and delete the email (empty Trash too).",
+    "Check the <strong>phone photo library</strong> (search “document” or “text”), <strong>Downloads</strong> folders and <strong>WhatsApp/Messages</strong> media. Delete and empty “Recently deleted”."
+   ]},
+  {id:"d3", title:"Encrypt and lock every device",
+   why:"A lost laptop or phone shouldn't mean a data breach.",
+   diff:"simple", cost:"free", time:"30 min", who:"each",
+   steps:[
+    "<strong>Mac:</strong> System Settings → Privacy &amp; Security → <strong>FileVault</strong> on.",
+    "<strong>Windows:</strong> Settings → Privacy &amp; security → <strong>Device encryption</strong> (Home) or <strong>BitLocker</strong> (Pro) on. Save the recovery key to your password manager.",
+    "<strong>Phones:</strong> 6-digit or alphanumeric passcode, biometrics on, auto-lock at 1 minute.",
+    "Turn on <strong>Find My</strong> (Apple) / <strong>Find My Device</strong> (Android) with remote wipe.",
+    "Hide notification previews on the lock screen, so codes can't be read from a locked phone."
+   ]},
+  {id:"d4", title:"Keep everything patched and retire old devices",
+   why:"Most break-ins use known flaws that already have fixes. Unsupported devices never get those fixes.",
+   diff:"simple", cost:"mixed", costNote:"Free; replacing unsupported devices costs money", time:"30 min", who:"home",
+   steps:[
+    "Turn on <strong>automatic updates</strong> for operating systems, apps, browsers and the password manager.",
+    "Check each device is <strong>still receiving security updates</strong>. Plan to replace any that aren't, starting with the ones you bank on.",
+    "Before selling or recycling a device: sign out of all accounts, remove it from your Apple/Google account, then <strong>factory reset</strong>."
+   ]},
+  {id:"d5", title:"Secure your home network",
+   why:"Your router sees all household traffic, and cheap smart devices are common entry points.",
+   diff:"moderate", cost:"free", time:"1 hr", who:"home",
+   steps:[
+    "Log in to the router (address and default login are usually on its label, or in your ISP's app) and <strong>change the admin password</strong>.",
+    "<strong>Update the firmware</strong> and turn on automatic updates if offered.",
+    "Use <strong>WPA3</strong> (or WPA2-AES) with a long Wi-Fi password. <strong>Turn off WPS</strong>.",
+    "Put smart TVs, cameras, plugs and visitors on the <strong>guest network</strong>.",
+    "Optional: set filtering DNS such as <strong>Quad9 (9.9.9.9)</strong> to block known malicious sites."
+   ]},
+  {id:"d6", title:"Harden your browsers",
+   why:"Your browser is where phishing, malicious extensions and tracking reach you.",
+   diff:"simple", cost:"free", time:"30 min", who:"each",
+   steps:[
+    "Remove <strong>extensions</strong> you don't actively use. Malicious updates to once-legitimate extensions are common.",
+    "Turn off <strong>browser password and card saving</strong> (your password manager handles this).",
+    "Turn on <strong>HTTPS-only mode</strong> and <strong>Enhanced/strict tracking protection</strong>.",
+    "Install a reputable content blocker (e.g. <strong>uBlock Origin</strong> in Firefox). It blocks many malicious ads.",
+    "Optionally use a separate browser profile <strong>just for banking and government</strong>."
+   ]},
+  {id:"d7", title:"Clean up cloud history and old data",
+   why:"Years of stored location history, searches and email are a goldmine if an account is ever breached.",
+   diff:"simple", cost:"free", time:"45 min", who:"each",
+   steps:[
+    "<strong>Google:</strong> myactivity.google.com → set <strong>auto-delete to 3 months</strong> for Web &amp; App Activity, YouTube and Location/Timeline.",
+    "<strong>Apple:</strong> Settings → Privacy &amp; Security → Location Services → System Services → Significant Locations: review and clear.",
+    "Delete old <strong>emails containing sensitive attachments</strong> (see 4.2).",
+    "Review <strong>shared links</strong> in Google Drive / OneDrive / iCloud and stop sharing anything no longer needed."
+   ]}
+  ]
+},
+{
+  id:"scams", num:"5", title:"Scam resistance", short:"Safe word, rules, reporting", color:"var(--p5)", type:"tasks",
+  intro:"After a breach, criminals use the leaked details to make their approach convincing. A message that knows your name, bank or recent order is <strong>not</strong> proof it's genuine. These habits are your last and most important defence.",
+  rules:true,
+  tasks:[
+  {id:"c1", title:"Agree a family safe word", start:true,
+   why:"AI voice cloning and “Hi Mum” messages are growing fast. A safe word defeats them instantly.",
+   diff:"simple", cost:"free", time:"10 min", who:"home",
+   steps:[
+    "Choose a word or phrase that has <strong>never appeared online</strong> (not a pet, street or team).",
+    "Agree it <strong>in person</strong>, not by text or email.",
+    "Rule: any <strong>urgent request for money or codes</strong> by phone, voice note, video or message must include the safe word. Otherwise you hang up and call back on a known number.",
+    "Share it with close relatives who could be impersonated or targeted, especially older parents.",
+    "Change it if it's ever used or written down."
+   ]},
+  {id:"c2", title:"Make WhatsApp, Signal and your phone harder to hijack",
+   why:"Messaging account takeover is used to scam your contacts in your name.",
+   diff:"simple", cost:"free", time:"15 min", who:"each",
+   steps:[
+    "<strong>WhatsApp:</strong> Settings → Account → <strong>Two-step verification</strong>: set a PIN. Also add a passkey and email address if offered.",
+    "<strong>Signal:</strong> Settings → Account → <strong>Registration lock</strong> on.",
+    "Never share the 6-digit code these apps send. <strong>No one legitimate will ask for it.</strong>",
+    "iPhone: Settings → Apps → Phone → <strong>Silence Unknown Callers</strong> (or use Call Screening). Android: turn on <strong>Call Screen / spam filtering</strong>."
+   ]},
+  {id:"c3", title:"Learn the UK reporting shortcuts",
+   why:"Knowing the safe numbers by heart means you never rely on a number a scammer gives you.",
+   diff:"simple", cost:"free", time:"5 min", who:"each",
+   steps:[
+    "<strong>159</strong> – connects you safely to most major UK banks. Use it whenever someone claims to be your bank.",
+    "<strong>7726</strong> – forward spam or scam texts free (spells SPAM).",
+    "<strong>report@phishing.gov.uk</strong> – forward phishing emails to the NCSC.",
+    "<strong>Action Fraud / Report Fraud</strong> – the national fraud reporting service (0300 123 2040 or online). Action Fraud is being replaced by a new service called Report Fraud, so check the current name and contact details.",
+    "Save these as contacts on both phones."
+   ]},
+  {id:"c4", title:"Set up breach monitoring",
+   why:"Early warning gives you hours or days to act before stolen data is used.",
+   diff:"simple", cost:"free", time:"15 min", who:"each",
+   steps:[
+    "Sign up for <strong>Have I Been Pwned → Notify me</strong> for each email address you use (including your alias domain, if you have one).",
+    "Turn on your password manager's <strong>breach/watchtower alerts</strong>.",
+    "Keep the credit report alerts from task 2.2 turned on.",
+    "When an alert arrives, follow the <strong>Breach Playbook</strong>."
+   ],
+   links:[["Have I Been Pwned","https://haveibeenpwned.com"]]},
+  {id:"c5", title:"Recognise today's common UK scams",
+   why:"Recognising a scam pattern quickly lets you stop before acting on it.",
+   diff:"simple", cost:"free", time:"15 min read", who:"each",
+   steps:[
+    "<strong>“Safe account” call</strong>: your bank, police or HMRC will <em>never</em> ask you to move money to protect it.",
+    "<strong>Parcel, toll or parking fee texts</strong>: tiny fee, link to a fake payment page. Delete them.",
+    "<strong>“Hi Mum/Dad, new number”</strong>: a request for money from an unknown number. Call the old number or use the safe word.",
+    "<strong>Invoice or bank-detail change</strong>: emails from solicitors, builders or suppliers saying “our bank details have changed”. <strong>Always phone to confirm</strong>, especially for house deposits.",
+    "<strong>Investment / crypto</strong>: celebrity endorsements, guaranteed returns, pressure to act. Check the FCA register and Warning List.",
+    "<strong>Courier fraud</strong>: a “police officer” asks you to hand over cards or cash. Police never do this.",
+    "<strong>Tech support / remote access</strong>: never install AnyDesk/TeamViewer at a caller's request.",
+    "<strong>QR codes</strong> on parking machines or posters can be stuck-on fakes. Use the official app instead.",
+    "<strong>Breach follow-ups</strong>: “we've detected fraud / you're due compensation” messages after a public breach."
+   ]}
+  ]
+},
+{
+  id:"playbook", num:"6", title:"Breach & fraud playbook", short:"What to do when it happens", color:"var(--p6)", type:"playbook",
+  intro:"Open the scenario that matches what's happened and work top to bottom. Speed matters most in the first hour. Keep a dated log of everything you do and everyone you speak to (template at the bottom).",
+  scenarios:[
+   {ico:"📧", title:"A company I use announced a data breach", sub:"Email, password, address or order history exposed",
+    phases:[
+     ["now","First hour",[
+      "Confirm the breach on the company's <strong>official website or app</strong>, not via links in an email or text.",
+      "Change the password for that service (generate a new one) and <strong>sign out of all sessions</strong>.",
+      "If you reused that password anywhere (the manager's audit will show this), change it there too.",
+      "If you used an alias for that service, consider <strong>disabling or replacing the alias</strong>."]],
+     ["day","Next 24 hours",[
+      "Check what data was taken. If card details were included, follow the card scenario. If DOB, ID or NI number, follow the identity scenario.",
+      "Check MFA on the account is still yours, and regenerate recovery codes."]],
+     ["week","Following 3–6 months",[
+      "Expect <strong>targeted phishing</strong> that references the breach. Be extra sceptical of calls, texts or emails about it.",
+      "Watch credit report alerts and bank notifications closely."]]
+    ]},
+   {ico:"💳", title:"My card details were leaked or there's a payment I don't recognise", sub:"Card fraud",
+    phases:[
+     ["now","First hour",[
+      "<strong>Freeze the card</strong> in your banking app straight away.",
+      "Call the bank on the number on the back of the card, or <strong>159</strong>. Report the transactions as fraud and ask for a <strong>replacement card</strong>.",
+      "Screenshot the suspicious transactions."]],
+     ["day","Next 24 hours",[
+      "Update the new card on the services you keep (better: give each a virtual card).",
+      "Check other cards and accounts for activity."]],
+     ["week","Following weeks",[
+      "Track the refund. Banks must normally refund unauthorised transactions promptly unless they can show you were grossly negligent.",
+      "If the bank is unhelpful, complain formally, then escalate to the <strong>Financial Ombudsman Service</strong> (free)."]]
+    ]},
+   {ico:"🪪", title:"My ID documents, NI number or date of birth were leaked", sub:"Identity data exposed",
+    phases:[
+     ["now","Same day",[
+      "Register with <strong>Cifas Protective Registration</strong> if you aren't already.",
+      "Check all three credit reports and make sure alerts are on.",
+      "If a passport or licence was physically lost or stolen, <strong>report and cancel it on GOV.UK</strong>."]],
+     ["day","This week",[
+      "Check your HMRC account, State Pension and benefits details haven't been changed.",
+      "Make sure Land Registry Property Alert is active.",
+      "Tell your banks you're at higher risk. Some will add extra notes to your account."]],
+     ["week","Next 12 months",[
+      "Check credit reports <strong>monthly</strong>.",
+      "Report any account opened in your name to that lender, the credit agency and Action Fraud / Report Fraud. Keep the crime reference number."]]
+    ]},
+   {ico:"🔓", title:"Someone has taken over one of my accounts", sub:"Locked out or unknown changes",
+    phases:[
+     ["now","First hour",[
+      "Use the service's <strong>official account recovery</strong> (e.g. g.co/recover, iforgot.apple.com) from a device you trust.",
+      "Once back in: change the password, <strong>sign out all sessions</strong>, remove unknown devices, forwarding rules and recovery details, and re-add your keys and passkeys.",
+      "If it's your <strong>primary email</strong>, assume every account that resets through it is at risk. Change the passwords of banks and the password manager next.",
+      "If it's a messaging or social account, warn contacts <strong>by another channel</strong> not to send money."]],
+     ["day","Next 24 hours",[
+      "Run antivirus/malware scans on your devices, and check for unknown browser extensions.",
+      "Report to the platform and, if money was involved, Action Fraud / Report Fraud."]]
+    ]},
+   {ico:"📵", title:"My phone suddenly lost all signal (possible SIM swap)", sub:"“No service” for no reason",
+    phases:[
+     ["now","Immediately",[
+      "From another phone or Wi-Fi calling, <strong>call your mobile network</strong> and ask whether a SIM swap or port-out was just made. Ask them to reverse and block it.",
+      "Call your bank on <strong>159</strong>. Ask them to freeze online banking and payments temporarily.",
+      "Change your primary email password and check it for new forwarding rules."]],
+     ["day","Next 24 hours",[
+      "Review all bank and card transactions, and account recovery numbers.",
+      "Report to Action Fraud / Report Fraud and get a reference number.",
+      "Ask your network what extra protection they'll add, and complain if security failed."]]
+    ]},
+   {ico:"🚨", title:"I think I've been scammed or sent money to a fraudster", sub:"Authorised payment (APP) fraud",
+    phases:[
+     ["now","Immediately, every minute counts",[
+      "<strong>Stop all contact</strong> with the scammer.",
+      "Call your bank on <strong>159</strong> or the number on your card. Say “I've been the victim of fraud”. They can try to <strong>recall the payment</strong>.",
+      "If you gave remote access to a computer, disconnect it from the internet.",
+      "If you shared bank passwords or codes, ask the bank to lock and reset access."]],
+     ["day","Next 24 hours",[
+      "Report to <strong>Action Fraud / Report Fraud</strong> and note the crime reference.",
+      "Change passwords you might have revealed, and check the device for remote-access apps.",
+      "Under the UK APP reimbursement rules (since October 2024), most Faster Payments scam victims are entitled to reimbursement up to a set limit. Ask your bank about this.",
+      "If refused, escalate to the <strong>Financial Ombudsman Service</strong>."]],
+     ["week","After",[
+      "Expect “recovery room” scams offering to get your money back for a fee. These are always scams.",
+      "Talk it through: Victim Support offers free help. Being scammed is common and nothing to be ashamed of."]]
+    ]},
+   {ico:"📱", title:"My phone or wallet was lost or stolen", sub:"Physical loss",
+    phases:[
+     ["now","First hour",[
+      "Use <strong>Find My / Find My Device</strong> from another device to lock it and show a message. Erase it if recovery is unlikely.",
+      "<strong>Freeze cards</strong> in another device's banking app, or call 159.",
+      "Ask your network to <strong>bar the SIM and IMEI</strong>."]],
+     ["day","Next 24 hours",[
+      "Report to the police (101 or online) for a reference number. Insurers will need it.",
+      "Remove the device from your Apple/Google account <strong>only after</strong> it's been erased.",
+      "If ID was in the wallet, report the licence on GOV.UK and consider Cifas."]]
+    ]}
+  ],
+  logTemplate:`INCIDENT LOG
+Date/time discovered:
+What happened:
+Data / accounts affected:
+
+ACTIONS TAKEN
+[date/time] – [who I contacted / what I changed] – [reference number] – [outcome]
+[date/time] –
+[date/time] –
+
+REFERENCES
+Bank case number:
+Action Fraud / Report Fraud reference:
+Police reference:
+Company / ICO complaint reference:
+
+FOLLOW-UPS DUE
+[date] – `
+},
+{
+  id:"maint", num:"7", title:"Maintenance routine", short:"Monthly, quarterly, yearly", color:"var(--p7)", type:"tasks", groups:["Monthly","Quarterly","Yearly"],
+  intro:"Security isn't a one-off. Use these short routines to stay protected. Tick them off each cycle and press <em>Reset this routine</em> to start the next one. Put recurring reminders in a shared calendar.",
+  tasks:[
+   {id:"m1", group:"Monthly", title:"Review alerts and statements", why:"15 minutes: password manager warnings, HIBP emails, bank and card statements, credit alerts.", diff:"simple", cost:"free", time:"15 min", who:"each",
+    steps:["Open the password manager security report and fix anything new.","Scroll through bank and card transactions for anything unfamiliar, especially small test payments.","Check credit report alerts and email for breach notices."]},
+   {id:"m2", group:"Monthly", title:"Install pending updates", why:"Make sure automatic updates actually happened on every device and the router.", diff:"simple", cost:"free", time:"10 min", who:"home",
+    steps:["Phones, laptops, tablets: check Software Update.","Router app: check firmware.","Restart devices that have been on for weeks."]},
+   {id:"m3", group:"Quarterly", title:"Check full credit reports", why:"A deeper look than alerts alone.", diff:"simple", cost:"free", time:"30 min", who:"each",
+    steps:["Review Experian, Equifax and TransUnion reports.","Look for new searches, accounts, addresses and associations."]},
+   {id:"m4", group:"Quarterly", title:"Delete another batch of accounts and broker listings", why:"Keep shrinking your footprint.", diff:"moderate", cost:"free", time:"45 min", who:"each",
+    steps:["Delete or request erasure for 10 more dormant accounts.","Repeat the people-search check and submit new removals."]},
+   {id:"m5", group:"Quarterly", title:"Rotate offsite backup drive", why:"Keeps your offline copy fresh.", diff:"simple", cost:"free", time:"20 min", who:"home",
+    steps:["Swap the home and offsite encrypted drives.","Restore a few random files to prove the backup works."]},
+   {id:"m6", group:"Quarterly", title:"Test recovery and safe word", why:"A recovery method you've never tested may not work when you need it.", diff:"simple", cost:"free", time:"15 min", who:"home",
+    steps:["Sign in once with each backup security key.","Confirm you both remember the safe word, and that relatives do too.","Check app permissions on both phones."]},
+   {id:"m7", group:"Yearly", title:"Annual security review", why:"Re-check the whole plan.", diff:"moderate", cost:"free", time:"2 hrs", who:"home",
+    steps:["Work through this plan's sections and re-tick anything that's changed.","Check electoral register opt-out after the annual canvass.","Review social media privacy settings (platforms change defaults).","Update the “if something happens” note and emergency access."]},
+   {id:"m8", group:"Yearly", title:"Renewals and replacements", why:"Keep protections from lapsing.", diff:"simple", cost:"mixed", costNote:"Cifas renewal every 2 years", time:"30 min", who:"each",
+    steps:["Renew Cifas Protective Registration (every 2 years).","Replace any device that's out of security support.","Review paid privacy services: are they still worth it?"]}
+  ]
+},
+{
+  id:"contacts", num:"☎", title:"Key contacts & resources", short:"UK numbers and links", color:"var(--p8)", type:"resources",
+  intro:"Save these on both phones. When in doubt, contact an organisation on a number <strong>you</strong> looked up, never one given in a message or call.",
+  rows:[
+   ["159","Bank fraud line","Connects you to most major UK banks safely. Use if anyone claims to be your bank.",null],
+   ["7726","Scam texts","Forward suspicious SMS free of charge.",null],
+   ["report@phishing.gov.uk","Phishing emails","NCSC Suspicious Email Reporting Service.",null],
+   ["0300 123 2040","Action Fraud / Report Fraud","National fraud and cybercrime reporting (being replaced by Report Fraud: check current details).","https://www.actionfraud.police.uk"],
+   ["Cifas","Protective Registration","Extra identity checks on credit applications in your name.","https://www.cifas.org.uk/pr"],
+   ["HM Land Registry","Property Alert","Free alerts about activity on your property's title.","https://propertyalert.landregistry.gov.uk"],
+   ["ICO","Information Commissioner","Complaints about how organisations handle your data.","https://ico.org.uk"],
+   ["Financial Ombudsman","Disputes with banks","Free escalation if a bank refuses a refund or complaint.","https://www.financial-ombudsman.org.uk"],
+   ["FCA Register","Check firms","Check investment firms and the FCA Warning List before investing.","https://register.fca.org.uk"],
+   ["Have I Been Pwned","Breach alerts","Free notifications when your email appears in a breach.","https://haveibeenpwned.com"],
+   ["NCSC","Guidance","UK National Cyber Security Centre advice for individuals and families.","https://www.ncsc.gov.uk/section/information-for/individuals-families"],
+   ["Take Five","Scam awareness","UK Finance's “Stop. Challenge. Protect.” campaign.","https://www.takefive-stopfraud.org.uk"],
+   ["Victim Support","Support after fraud","Free, confidential support (08 08 16 89 111).","https://www.victimsupport.org.uk"],
+   ["TPS / MPS","Marketing opt-out","Telephone and Mail Preference Services.","https://www.tpsonline.org.uk"]
+  ]
+}
+];
+
+/* =========================================================
+   STATE
+   ========================================================= */
+const LS_KEY="dpp-progress-v1", LS_THEME="dpp-theme";
+let state={};
+try{state=JSON.parse(localStorage.getItem(LS_KEY))||{}}catch(e){state={}}
+const filters=new Set();
+let query="";
+const save=()=>{try{localStorage.setItem(LS_KEY,JSON.stringify(state))}catch(e){}};
+
+const LABEL={simple:"Simple",moderate:"Moderate",complex:"Complex",free:"Free",paid:"Paid",mixed:"Free / Paid"};
+const allTasks=()=>SECTIONS.filter(s=>s.tasks).flatMap(s=>s.tasks.map(t=>({...t,sec:s})));
+function taskScore(t){const v=state[t.id]||{};return t.who==="each"?((v.me?1:0)+(v.partner?1:0))/2:(v.done?1:0)}
+function secProgress(s){if(!s.tasks||!s.tasks.length)return null;const tot=s.tasks.reduce((a,t)=>a+taskScore(t),0);return tot/s.tasks.length}
+function overall(){const ts=SECTIONS.filter(s=>s.tasks&&s.id!=="maint").flatMap(s=>s.tasks);return ts.length?ts.reduce((a,t)=>a+taskScore(t),0)/ts.length:0}
+function passes(t){
+  const d=["simple","moderate","complex"].filter(f=>filters.has(f));
+  const c=["free","mixed","paid"].filter(f=>filters.has(f));
+  if(d.length&&!d.includes(t.diff))return false;
+  if(c.length&&!c.includes(t.cost))return false;
+  if(filters.has("hide")&&taskScore(t)===1)return false;
+  return true;
+}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const strip=s=>String(s).replace(/<[^>]+>/g," ");
+
+/* =========================================================
+   RENDER
+   ========================================================= */
+const $=id=>document.getElementById(id);
+const chev='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+
+function renderNav(){
+  const cur=currentId();
+  $("nav").innerHTML=SECTIONS.map(s=>{
+    const p=secProgress(s);
+    const count=s.tasks?`<span class="cnt">${s.tasks.filter(t=>taskScore(t)===1).length}/${s.tasks.length}</span>`:"";
+    return `<li><a href="#${s.id}" class="${cur===s.id?"active":""}" data-id="${s.id}">
+      <span class="num" style="background:${s.color}">${s.num}</span>
+      <span class="lbl"><span>${esc(s.title)}</span>${p!==null?`<div class="mini"><i style="width:${Math.round(p*100)}%;background:${s.color}"></i></div>`:`<span style="font-size:11.5px;color:var(--side-muted)">${esc(s.short)}</span>`}</span>
+      ${count}</a></li>`}).join("");
+  const o=Math.round(overall()*100);
+  $("ovPct").textContent=o+"%"; $("ovBar").style.width=o+"%";
+}
+
+function chipsHTML(t){
+  return `<div class="chips">
+    ${t.start?'<span class="chip c-start">★ Start here</span>':""}
+    <span class="chip c-${t.diff}"><span class="dot"></span>${LABEL[t.diff]}</span>
+    <span class="chip c-${t.cost}" ${t.costNote?`title="${esc(t.costNote)}"`:""}>${t.cost==="free"?"£0 ":"£ "}${LABEL[t.cost]}${t.costNote?` · ${esc(t.costNote)}`:""}</span>
+    <span class="chip c-plain">⏱ ${esc(t.time)}</span>
+    <span class="chip c-plain">${t.who==="each"?"👥 Each person":"🏠 Household"}</span>
+    ${t.group?`<span class="chip c-plain">↻ ${esc(t.group)}</span>`:""}
+  </div>`;
+}
+
+function taskHTML(t,sec,num){
+  const v=state[t.id]||{};
+  const done=taskScore(t)===1;
+  const checks=t.who==="each"
+    ?`<label class="ck"><input type="checkbox" data-t="${t.id}" data-k="me" ${v.me?"checked":""}>Me</label>
+      <label class="ck"><input type="checkbox" data-t="${t.id}" data-k="partner" ${v.partner?"checked":""}>Partner</label>`
+    :`<label class="ck"><input type="checkbox" data-t="${t.id}" data-k="done" ${v.done?"checked":""}>Done</label>`;
+  return `<article class="task ${done?"done":""}" id="task-${t.id}" style="--sc:${sec.color}">
+    <div class="t-head">
+      <div class="checks">${checks}</div>
+      <div class="t-main">
+        <h4 class="t-title">${num?`<span style="color:${sec.color}">${num}</span>&nbsp; `:""}${t.title}</h4>
+        <p class="t-why">${t.why}</p>
+        ${chipsHTML(t)}
+        <button class="t-toggle" data-open="${t.id}">How to do it ${chev}</button>
+      </div>
+    </div>
+    <div class="t-body">
+      <ol class="steps">${t.steps.map(s=>`<li>${s}</li>`).join("")}</ol>
+      ${t.tip?`<div class="box tip"><b class="h">💡 Tip</b>${t.tip}</div>`:""}
+      ${t.warn?`<div class="box warn"><b class="h">⚠️ Watch out</b>${t.warn}</div>`:""}
+      ${t.template?`<div class="tpl"><button data-copy="${t.id}">Copy</button><pre id="tpl-${t.id}">${esc(t.template)}</pre></div>`:""}
+      ${t.links?`<div class="links">${t.links.map(([l,u])=>`<a href="${u}" target="_blank" rel="noopener noreferrer">↗ ${esc(l)}</a>`).join("")}</div>`:""}
+    </div>
+  </article>`;
+}
+
+function heroHTML(s,extra=""){
+  const p=secProgress(s);
+  return `<div class="hero" style="background:linear-gradient(135deg,${s.color},color-mix(in srgb,${s.color} 55%,#1b1f2a))">
+    <div class="eyebrow">${s.type==="tasks"&&s.id!=="maint"?"Priority "+s.num:esc(s.short)}</div>
+    <h2>${esc(s.title)}</h2>
+    <p>${s.intro||""}</p>
+    ${p!==null?`<div class="hbar"><i style="width:${Math.round(p*100)}%"></i></div><div class="meta"><div><b>${Math.round(p*100)}%</b>complete</div><div><b>${s.tasks.length}</b>tasks</div><div><b>${s.tasks.filter(t=>t.diff==="simple").length}</b>simple</div><div><b>${s.tasks.filter(t=>t.cost==="free").length}</b>free</div></div>`:""}
+    ${extra}
+  </div>`;
+}
+
+const RULES=[
+ ["Stop","Urgency is the scammer's main tool. Any pressure to act now is a red flag."],
+ ["Hang up, call back","Use a number you found yourself, or 159 for banks. Wait 5 minutes or use a different phone."],
+ ["No “safe accounts”","No bank, police force or HMRC will ever ask you to move money to keep it safe."],
+ ["Never share codes","One-time codes, PINs and “approve this login” prompts are only for logins you started."],
+ ["Details aren't proof","Leaked data means scammers know your name, address and bank. Don't trust a message because of what it knows."],
+ ["Check bank-detail changes","Always confirm a changed payee or invoice account by phone on a known number."]
+];
+
+function renderTasksSection(s){
+  let html=heroHTML(s);
+  if(s.rules){html+=`<h3 class="sec">The golden rules</h3><div class="rules">${RULES.map(([a,b])=>`<div class="rule"><b>${a}</b><span>${b}</span></div>`).join("")}</div><h3 class="sec">Tasks</h3>`}
+  const list=s.tasks.map((t,i)=>({t,i})).filter(({t})=>passes(t));
+  if(!list.length)return html+`<div class="card empty">No tasks match the current filters.</div>`;
+  if(s.groups){
+    s.groups.forEach(g=>{
+      const gl=list.filter(({t})=>t.group===g); if(!gl.length)return;
+      html+=`<div class="group-h"><span class="chip c-plain">↻</span><h4>${g}</h4><span class="line"></span><button class="fchip" data-resetgroup="${g}">Reset this routine</button></div>`;
+      html+=gl.map(({t})=>taskHTML(t,s,"")).join("");
+    });
+  } else {
+    html+=list.map(({t,i})=>taskHTML(t,s,`${s.num}.${i+1}`)).join("");
+  }
+  return html;
+}
+
+function renderPlaybook(s){
+  let html=heroHTML(s);
+  html+=s.scenarios.map((sc,i)=>`<details class="card play" style="--sc:${s.color}" ${i===0?"open":""}>
+    <summary><span class="ico">${sc.ico}</span><div><h4>${esc(sc.title)}</h4><p>${esc(sc.sub)}</p></div><span class="chev">${chev}</span></summary>
+    <div class="pb">${sc.phases.map(([k,l,steps])=>`<div class="phase ${k}">${l}</div><ol class="steps" style="--sc:${s.color}">${steps.map(x=>`<li>${x}</li>`).join("")}</ol>`).join("")}</div>
+  </details>`).join("");
+  html+=`<h3 class="sec">Incident log template</h3><div class="card pad"><p style="margin:0 0 4px;color:var(--muted);font-size:14px">Copy this into a note in your password manager or a document, and fill it in as you go. Banks, the police and the Ombudsman will ask for these details.</p><div class="tpl"><button data-copy="log">Copy</button><pre id="tpl-log">${esc(s.logTemplate)}</pre></div></div>`;
+  return html;
+}
+
+function renderResources(s){
+  return heroHTML(s)+`<div class="card tbl"><table><thead><tr><th>Contact</th><th>What for</th><th>Details</th></tr></thead><tbody>
+   ${s.rows.map(([a,b,c,u])=>`<tr><td class="num-big">${u?`<a href="${u}" target="_blank" rel="noopener noreferrer">${esc(a)}</a>`:esc(a)}</td><td><b>${esc(b)}</b></td><td style="color:var(--muted)">${esc(c)}</td></tr>`).join("")}
+  </tbody></table></div>`;
+}
+
+function renderOverview(){
+  const ts=allTasks().filter(t=>t.sec.id!=="maint");
+  const o=Math.round(overall()*100);
+  const starts=ts.filter(t=>t.start);
+  let html=`<div class="hero" style="background:linear-gradient(135deg,#4f6ef7,#8e4ec6)">
+    <div class="eyebrow">Household digital protection · UK</div>
+    <h2>Reduce your footprint, lock down what matters, recover fast</h2>
+    <p>Breaches at banks, shops and online services are a matter of <em>when</em>, not <em>if</em>. This plan makes each breach cheap to recover from: fewer places hold your data, the accounts that matter can't be taken over, and you know exactly what to do when something leaks.</p>
+    <div class="hbar"><i style="width:${o}%"></i></div>
+    <div class="meta"><div><b>${o}%</b>complete</div><div><b>${ts.length}</b>tasks</div><div><b>${ts.filter(t=>t.diff==="simple").length}</b>simple</div><div><b>${ts.filter(t=>t.cost==="free").length}</b>free</div><div><b>7</b>emergency playbooks</div></div>
+  </div>`;
+
+  html+=`<div class="grid g2">
+   <div class="card pad"><h3 class="sec" style="margin-top:0">★ Start here: highest impact first</h3>
+    ${starts.map(t=>`<a class="quick" href="#${t.sec.id}" data-jump="${t.id}"><span class="n" style="background:${t.sec.color}">${t.sec.num}</span><span class="t">${strip(t.title)}</span><span class="chip c-${t.diff}">${LABEL[t.diff]}</span><span class="chip c-${t.cost}">${LABEL[t.cost]}</span></a>`).join("")}
+   </div>
+   <div class="card pad"><h3 class="sec" style="margin-top:0">How to read the labels</h3>
+    <div class="legend-row"><span class="chip c-simple"><span class="dot"></span>Simple</span><span>Under an hour, no technical skill, low risk of lock-out.</span></div>
+    <div class="legend-row"><span class="chip c-moderate"><span class="dot"></span>Moderate</span><span>Some setup or several accounts. Take your time and follow the steps.</span></div>
+    <div class="legend-row"><span class="chip c-complex"><span class="dot"></span>Complex</span><span>Ongoing effort, paperwork, or several organisations involved.</span></div>
+    <div class="legend-row"><span class="chip c-free">£0 Free</span><span>No cost.</span></div>
+    <div class="legend-row"><span class="chip c-mixed">£ Free / Paid</span><span>Free route available; paid options add convenience.</span></div>
+    <div class="legend-row"><span class="chip c-paid">£ Paid</span><span>Expect a cost (estimate shown on the task).</span></div>
+    <div class="legend-row"><span class="chip c-plain">👥 Each person</span><span>Do for both of you: tick <b>Me</b> and <b>Partner</b>.</span></div>
+    <div class="legend-row"><span class="chip c-plain">🏠 Household</span><span>Do once for the home.</span></div>
+   </div>
+  </div>`;
+
+  html+=`<h3 class="sec">Sections in priority order</h3><div class="grid g3">${SECTIONS.filter(s=>s.id!=="overview").map(s=>{const p=secProgress(s);return `<a class="card sec-card" href="#${s.id}" style="--sc:${s.color}"><span class="num" style="background:${s.color}">${s.num}</span><div style="flex:1"><h4>${esc(s.title)}</h4><p>${esc(s.short)}${s.tasks?` · ${s.tasks.length} tasks`:""}</p>${p!==null?`<div class="bar"><i style="width:${Math.round(p*100)}%"></i></div>`:""}</div></a>`}).join("")}</div>`;
+
+  html+=`<h3 class="sec">Suggested roadmap</h3><div class="card pad"><div class="road">
+   <div class="step" style="--sc:var(--p1)"><b>Weekend 1: Master keys + credit</b><span>Section 1 (security keys, passkeys, SIM-swap protection, email audit), plus Cifas and credit reports (2.1–2.2).</span></div>
+   <div class="step" style="--sc:var(--p2)"><b>Weekend 2: Money and identity</b><span>Rest of Section 2: bank limits, virtual cards, government accounts, Property Alert. Start your account inventory (3.1).</span></div>
+   <div class="step" style="--sc:var(--p3)"><b>Weekend 3: Shrink the footprint</b><span>Section 3: delete accounts, opt-outs, set up email aliases, lock down social media.</span></div>
+   <div class="step" style="--sc:var(--p4)"><b>Weekend 4: Data, devices and scams</b><span>Section 4 backups and encryption, Section 5 safe word and rules. Read the Playbook together.</span></div>
+   <div class="step" style="--sc:var(--p7)"><b>Ongoing</b><span>Follow the Maintenance routine: 15 minutes a month, about an hour a quarter.</span></div>
+  </div></div>`;
+
+  html+=`<div class="note">Your progress is saved in this browser only (nothing is uploaded). Use <b>Export</b> in the sidebar to back it up or move it to another device. Prices, service names and UK schemes change, so check details on the official site before paying for anything. This plan is general guidance, not legal or financial advice.</div>`;
+  return html;
+}
+
+function renderSearch(){
+  const q=query.toLowerCase();
+  const hits=allTasks().filter(t=>passes(t)&&strip([t.title,t.why,...t.steps,t.tip||"",t.warn||""].join(" ")).toLowerCase().includes(q));
+  const pb=SECTIONS.find(s=>s.id==="playbook").scenarios.filter(sc=>strip(sc.title+" "+sc.sub+" "+sc.phases.map(p=>p[2].join(" ")).join(" ")).toLowerCase().includes(q));
+  let html=`<div class="hero" style="background:linear-gradient(135deg,#334155,#0f172a)"><div class="eyebrow">Search</div><h2>Results for “${esc(query)}”</h2><p>${hits.length} task${hits.length===1?"":"s"}${pb.length?` and ${pb.length} playbook scenario${pb.length===1?"":"s"}`:""} found.</p></div>`;
+  if(!hits.length&&!pb.length)return html+`<div class="card empty">Nothing found. Try another word, or clear the filters.</div>`;
+  html+=hits.map(t=>{const i=t.sec.tasks.findIndex(x=>x.id===t.id);return taskHTML(t,t.sec,t.sec.groups?"":`${t.sec.num}.${i+1}`)}).join("");
+  if(pb.length)html+=`<h3 class="sec">Playbook</h3>`+pb.map(sc=>`<a class="card sec-card" href="#playbook" style="--sc:var(--p6);margin-bottom:10px"><span class="num" style="background:var(--p6)">${sc.ico}</span><div><h4>${esc(sc.title)}</h4><p>${esc(sc.sub)}</p></div></a>`).join("");
+  return html;
+}
+
+function currentId(){const h=location.hash.slice(1);return SECTIONS.some(s=>s.id===h)?h:"overview"}
+function render(keepScroll){
+  const y=window.scrollY;
+  renderNav();
+  let html;
+  if(query.trim())html=renderSearch();
+  else{
+    const s=SECTIONS.find(x=>x.id===currentId());
+    html=s.type==="overview"?renderOverview():s.type==="tasks"?renderTasksSection(s):s.type==="playbook"?renderPlaybook(s):renderResources(s);
+  }
+  $("content").innerHTML=html;
+  if(expandAll)document.querySelectorAll(".task").forEach(el=>el.classList.add("open"));
+  openSet.forEach(id=>{const el=$("task-"+id);if(el)el.classList.add("open")});
+  if(keepScroll)window.scrollTo(0,y);
+}
+
+/* =========================================================
+   EVENTS
+   ========================================================= */
+const openSet=new Set(); let expandAll=false;
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),1800)}
+
+document.addEventListener("change",e=>{
+  const el=e.target; if(!el.dataset.t)return;
+  const v=state[el.dataset.t]||{}; v[el.dataset.k]=el.checked; state[el.dataset.t]=v; save();
+  render(true);
+  if(el.checked)toast("Nice, progress saved ✓");
+});
+document.addEventListener("click",e=>{
+  const o=e.target.closest("[data-open]");
+  if(o){const id=o.dataset.open,card=$("task-"+id);card.classList.toggle("open");card.classList.contains("open")?openSet.add(id):openSet.delete(id);return}
+  const c=e.target.closest("[data-copy]");
+  if(c){const txt=$("tpl-"+c.dataset.copy).textContent;navigator.clipboard?.writeText(txt).then(()=>toast("Copied to clipboard"),()=>toast("Select the text and copy manually"));return}
+  const g=e.target.closest("[data-resetgroup]");
+  if(g){const sec=SECTIONS.find(s=>s.id==="maint");sec.tasks.filter(t=>t.group===g.dataset.resetgroup).forEach(t=>delete state[t.id]);save();render(true);toast(g.dataset.resetgroup+" routine reset");return}
+  const j=e.target.closest("[data-jump]");
+  if(j){e.preventDefault();const id=j.dataset.jump;openSet.add(id);location.hash=j.getAttribute("href");setTimeout(()=>{const el=$("task-"+id);if(el){el.classList.add("open");el.scrollIntoView({behavior:"smooth",block:"start"})}},60);return}
+  const f=e.target.closest(".fchip[data-f]");
+  if(f){const k=f.dataset.f;filters.has(k)?filters.delete(k):filters.add(k);f.classList.toggle("on");render(true);return}
+  if(e.target.closest(".nav a")){closeMenu()}
+});
+window.addEventListener("hashchange",()=>{if(query){query="";$("q").value=""}render();window.scrollTo(0,0)});
+$("q").addEventListener("input",e=>{query=e.target.value;render()});
+$("expandBtn").onclick=()=>{expandAll=!expandAll;$("expandBtn").textContent=expandAll?"Collapse all":"Expand all";if(!expandAll)openSet.clear();render(true)};
+$("resetBtn").onclick=()=>{if(confirm("Clear all ticked progress in this browser?")){state={};save();render(true);toast("Progress reset")}};
+$("exportBtn").onclick=()=>{const b=new Blob([JSON.stringify({version:1,exported:new Date().toISOString(),state},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="protection-plan-progress.json";a.click();URL.revokeObjectURL(a.href)};
+$("importBtn").onclick=()=>$("importFile").click();
+$("importFile").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(d&&typeof d.state==="object"){state=d.state;save();render();toast("Progress imported")}else throw 0}catch(_){toast("That file isn't a progress export")}});e.target.value=""};
+
+function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem(LS_THEME,t)}catch(e){}}
+let th=null;try{th=localStorage.getItem(LS_THEME)}catch(e){}
+setTheme(th||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
+$("themeBtn").onclick=()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
+
+function closeMenu(){$("side").classList.remove("open");$("scrim").classList.remove("open")}
+$("menuBtn").onclick=()=>{$("side").classList.add("open");$("scrim").classList.add("open")};
+$("scrim").onclick=closeMenu;
+
+render();
+</script>
+</body>
+</html>
